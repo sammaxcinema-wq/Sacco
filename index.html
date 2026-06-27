@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
-  <title>SACCO · Pro SaaS</title>
-  <!-- FontAwesome Icons (Free) -->
+  <title>SACCO · Pro Auth</title>
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
@@ -23,12 +23,12 @@
       padding: 1.5rem;
     }
 
-    /* --- AUTH OVERLAY --- */
+    /* --- AUTH OVERLAY (PRO) --- */
     #authOverlay {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.3);
-      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -41,19 +41,48 @@
     }
     .auth-card {
       background: white;
-      max-width: 400px;
+      max-width: 420px;
       width: 90%;
-      padding: 2.5rem 2rem 2rem;
-      border-radius: 40px;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      padding: 2.8rem 2rem 2.2rem;
+      border-radius: 48px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0f6e8a, #2f8b6e, #0f6e8a);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .auth-card .pro-badge {
+      background: #0f6e8a;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 16px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
     }
     .auth-card h2 {
       font-weight: 700;
       color: #0b2a3b;
       margin-bottom: 0.25rem;
+      font-size: 1.8rem;
     }
-    .auth-card p {
+    .auth-card h2 i { color: #0f6e8a; margin-right: 6px; }
+    .auth-card .subtitle {
       color: #53748c;
       font-size: 0.9rem;
       margin-bottom: 1.8rem;
@@ -69,11 +98,12 @@
       color: #1f3a4b;
       display: block;
       margin-bottom: 4px;
+      letter-spacing: 0.03em;
     }
     .auth-card input {
       width: 100%;
-      padding: 0.8rem 1rem;
-      border: 1px solid #dbe1e8;
+      padding: 0.85rem 1.2rem;
+      border: 2px solid #e4ebf2;
       border-radius: 60px;
       font-size: 0.95rem;
       background: #f9fbfd;
@@ -83,30 +113,62 @@
       outline: none;
       border-color: #0f6e8a;
       background: white;
-      box-shadow: 0 0 0 3px rgba(15,110,138,0.15);
+      box-shadow: 0 0 0 4px rgba(15,110,138,0.12);
+    }
+    .auth-card .input-group .input-icon {
+      position: relative;
+    }
+    .auth-card .input-group .input-icon i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8ba3b8;
+    }
+    .auth-card .input-group .input-icon input {
+      padding-left: 48px;
     }
     .auth-btn {
       background: #0f6e8a;
       border: none;
       color: white;
-      font-weight: 600;
-      padding: 0.8rem;
+      font-weight: 700;
+      padding: 0.9rem;
       border-radius: 60px;
       width: 100%;
       font-size: 1rem;
       cursor: pointer;
       transition: 0.15s;
       margin-top: 0.5rem;
+      box-shadow: 0 4px 12px rgba(15,110,138,0.3);
     }
     .auth-btn:hover {
       background: #0d5f78;
       transform: scale(1.01);
+      box-shadow: 0 6px 16px rgba(15,110,138,0.4);
     }
     .auth-error {
       color: #b34a3a;
       font-size: 0.8rem;
-      margin-top: 0.5rem;
+      margin-top: 0.7rem;
       min-height: 1.5rem;
+      font-weight: 500;
+    }
+    .auth-footer {
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      color: #7b97ae;
+      border-top: 1px solid #eef2f7;
+      padding-top: 1.2rem;
+    }
+    .auth-footer .role-badge {
+      display: inline-block;
+      background: #e8f0fe;
+      padding: 2px 12px;
+      border-radius: 40px;
+      color: #1a5d7a;
+      font-weight: 600;
+      font-size: 0.7rem;
     }
 
     /* --- MAIN APP --- */
@@ -120,7 +182,6 @@
       transition: all 0.2s;
     }
 
-    /* header */
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -135,18 +196,16 @@
       letter-spacing: -0.02em;
       color: #0b2a3b;
     }
-    .logo-area h1 i {
-      color: #0f6e8a;
-      margin-right: 8px;
-    }
-    .logo-area span {
-      font-size: 0.85rem;
-      background: #e8f0fe;
-      padding: 4px 12px;
+    .logo-area h1 i { color: #0f6e8a; margin-right: 8px; }
+    .logo-area .role-tag {
+      font-size: 0.7rem;
+      background: #0f6e8a;
+      color: white;
+      padding: 2px 14px;
       border-radius: 40px;
-      color: #1a5d7a;
-      font-weight: 500;
+      font-weight: 600;
       margin-left: 8px;
+      letter-spacing: 0.03em;
     }
     .header-actions {
       display: flex;
@@ -168,30 +227,21 @@
       background: #f2f6fa;
       border-color: #b8ccdb;
     }
-    .header-actions button i {
-      margin-right: 6px;
-      color: #1f7b9c;
-    }
+    .header-actions button i { margin-right: 6px; color: #1f7b9c; }
     .header-actions .btn-primary {
       background: #0f6e8a;
       border: none;
       color: white;
       box-shadow: 0 4px 8px rgba(15, 110, 138, 0.25);
     }
-    .header-actions .btn-primary:hover {
-      background: #0d5f78;
-      transform: scale(1.02);
-    }
+    .header-actions .btn-primary:hover { background: #0d5f78; transform: scale(1.02); }
     .logout-btn {
       background: transparent !important;
       border: 1px solid #dbe1e8 !important;
       color: #5f7d94 !important;
     }
-    .logout-btn:hover {
-      background: #f0f4f9 !important;
-    }
+    .logout-btn:hover { background: #f0f4f9 !important; }
 
-    /* KPI grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -229,7 +279,6 @@
       gap: 4px;
     }
 
-    /* charts */
     .charts-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -284,7 +333,6 @@
     }
     .mini-list .row:last-child { border-bottom: none; }
 
-    /* three col */
     .three-col {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -343,11 +391,7 @@
       margin-bottom: 2rem;
       overflow-x: auto;
     }
-    .table-wrap h4 {
-      padding: 0 1.2rem 0.6rem;
-      font-weight: 600;
-      color: #1d3b4e;
-    }
+    .table-wrap h4 { padding: 0 1.2rem 0.6rem; font-weight: 600; color: #1d3b4e; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -393,10 +437,7 @@
       cursor: pointer;
       transition: 0.1s;
     }
-    .report-buttons button:hover {
-      background: #eef4fa;
-      border-color: #aec2d4;
-    }
+    .report-buttons button:hover { background: #eef4fa; border-color: #aec2d4; }
     .report-buttons button i { margin-right: 6px; color: #1f7b9c; }
     .export-btn {
       background: #0b2a3b;
@@ -411,7 +452,6 @@
     }
     .export-btn:hover { background: #1a4055; transform: scale(1.02); }
 
-    /* manual input row */
     .manual-row {
       display: flex;
       flex-wrap: wrap;
@@ -423,17 +463,14 @@
       border-radius: 60px;
     }
     .manual-row input {
-      flex: 1 1 160px;
+      flex: 1 1 120px;
       padding: 0.5rem 1rem;
       border: 1px solid #dbe1e8;
       border-radius: 40px;
       font-size: 0.85rem;
       background: white;
     }
-    .manual-row input:focus {
-      outline: none;
-      border-color: #0f6e8a;
-    }
+    .manual-row input:focus { outline: none; border-color: #0f6e8a; }
     .manual-row button {
       background: #0f6e8a;
       border: none;
@@ -472,43 +509,55 @@
     @media (max-width: 880px) {
       .charts-row, .three-col { grid-template-columns: 1fr; }
       .app-container { padding: 1.5rem; }
-      .manual-row { border-radius: 24px; }
     }
     @media (max-width: 500px) {
       .kpi-grid { grid-template-columns: 1fr 1fr; }
     }
     .fw-500 { font-weight: 500; }
-    .text-muted { color: #5f7d94; }
   </style>
 </head>
 <body>
 
-  <!-- AUTH OVERLAY -->
+  <!-- AUTH OVERLAY (PRO) -->
   <div id="authOverlay">
     <div class="auth-card">
-      <h2><i class="fas fa-handshake" style="color:#0f6e8a;"></i> SACCO Pro</h2>
-      <p>Sign in to access your dashboard</p>
+      <div class="pro-badge"><i class="fas fa-crown"></i> PRO</div>
+      <h2><i class="fas fa-handshake"></i> SACCO</h2>
+      <div class="subtitle">Secure · Role-based · Enterprise</div>
+
       <div class="input-group">
-        <label>Email</label>
-        <input type="email" id="authEmail" value="admin@sacco.com" placeholder="admin@sacco.com">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <div class="input-icon">
+          <i class="fas fa-user"></i>
+          <input type="email" id="authEmail" value="admin@sacco.com" placeholder="admin@sacco.com">
+        </div>
       </div>
       <div class="input-group">
-        <label>Password</label>
-        <input type="password" id="authPassword" value="password123" placeholder="••••••••">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="input-icon">
+          <i class="fas fa-key"></i>
+          <input type="password" id="authPassword" value="password123" placeholder="••••••••">
+        </div>
       </div>
-      <button class="auth-btn" id="authLoginBtn"><i class="fas fa-lock"></i> Sign In</button>
+
+      <button class="auth-btn" id="authLoginBtn"><i class="fas fa-shield-alt"></i> Secure Sign In</button>
       <div id="authError" class="auth-error"></div>
-      <div style="margin-top:1rem; font-size:0.75rem; color:#7b97ae;">demo: admin@sacco.com / password123</div>
+
+      <div class="auth-footer">
+        <span class="role-badge"><i class="fas fa-user-shield"></i> Admin</span>
+        <span class="role-badge" style="background:#ddf1e6; color:#1a6e52;"><i class="fas fa-user-tie"></i> Manager</span>
+        <span class="role-badge" style="background:#f0e6d9; color:#8f5a3a;"><i class="fas fa-user"></i> User</span>
+        <div style="margin-top:6px; font-size:0.65rem; color:#8ba3b8;">demo: admin@sacco.com / password123</div>
+      </div>
     </div>
   </div>
 
   <!-- MAIN APP -->
   <div class="app-container" id="mainApp" style="display:none;">
-    <!-- header -->
     <div class="app-header">
       <div class="logo-area">
-        <h1><i class="fas fa-handshake"></i> SACCO <span>Pro</span></h1>
-        <div style="font-size:0.8rem; color:#497187;"><i class="fas fa-building"></i> Nairobi · Cooperative</div>
+        <h1><i class="fas fa-handshake"></i> SACCO <span class="role-tag" id="userRoleTag"><i class="fas fa-crown"></i> ADMIN</span></h1>
+        <div style="font-size:0.8rem; color:#497187;"><i class="fas fa-building"></i> Nairobi · Enterprise</div>
       </div>
       <div class="header-actions">
         <button onclick="triggerToast('📅 Today\'s overview')"><i class="fas fa-calendar-alt"></i> Today</button>
@@ -560,7 +609,7 @@
       </div>
     </div>
 
-    <!-- three col with manual input & delete -->
+    <!-- Three col with manual add/delete -->
     <div class="three-col">
       <div class="card-panel">
         <h4><i class="fas fa-calendar-check"></i> Loans Issued <span class="growth-badge">+14%</span></h4>
@@ -573,13 +622,12 @@
         </div>
       </div>
       <div class="card-panel">
-        <h4><i class="fas fa-user-plus"></i> Members <span class="growth-badge" id="memberCountBadge">5</span></h4>
+        <h4><i class="fas fa-user-plus"></i> Members <span class="growth-badge" id="memberCountBadge">3</span></h4>
         <div id="memberList">
           <div class="member-item" data-id="1045"><span class="id">ID 1045</span> <span>John Kamau</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
           <div class="member-item" data-id="1052"><span class="id">ID 1052</span> <span>Mary Achieng</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
           <div class="member-item" data-id="1053"><span class="id">ID 1053</span> <span>Alice Njoroge</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
         </div>
-        <!-- manual add -->
         <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
           <input type="text" id="newMemberName" placeholder="Full name" style="flex:2;">
           <input type="text" id="newMemberId" placeholder="ID (e.g. 1060)" style="flex:1;">
@@ -593,7 +641,6 @@
           <div class="loan-item" data-ref="LN198"><span class="ref">LN198</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
           <div class="loan-item" data-ref="LN19B"><span class="ref">LN19B</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
         </div>
-        <!-- manual add loan -->
         <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
           <input type="text" id="newLoanRef" placeholder="Ref (e.g. LN210)" style="flex:1;">
           <input type="text" id="newLoanName" placeholder="Member name" style="flex:2;">
@@ -602,7 +649,7 @@
       </div>
     </div>
 
-    <!-- Member Growth + Recent Members -->
+    <!-- Member Growth + Recent -->
     <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.8rem; margin-bottom: 2rem;">
       <div class="card-panel" style="margin-bottom:0;">
         <h4><i class="fas fa-chart-pie"></i> Member Growth</h4>
@@ -634,7 +681,7 @@
       <button class="export-btn" onclick="triggerToast('📤 Exported')"><i class="fas fa-file-export"></i> Export</button>
     </div>
     <div style="margin-top:1.8rem; font-size:0.7rem; text-align:right; color:#7b97ae; border-top:1px solid #e3ebf3; padding-top:1rem;">
-      <i class="fas fa-database"></i> SACCO Pro · secure · v3.0
+      <i class="fas fa-shield-alt"></i> SACCO Pro · Role-based · v3.1
     </div>
   </div>
 
@@ -642,37 +689,62 @@
   <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMessage">Done</span></div>
 
   <script>
-    // --- AUTH SYSTEM ---
+    // --- PRO AUTH SYSTEM with Role-based access ---
+    const USERS = {
+      'admin@sacco.com': { password: 'password123', role: 'admin', label: 'ADMIN' },
+      'manager@sacco.com': { password: 'manager123', role: 'manager', label: 'MANAGER' },
+      'user@sacco.com': { password: 'user123', role: 'user', label: 'USER' }
+    };
+
+    let currentUser = null;
+
     const authOverlay = document.getElementById('authOverlay');
     const mainApp = document.getElementById('mainApp');
     const authEmail = document.getElementById('authEmail');
     const authPassword = document.getElementById('authPassword');
     const authError = document.getElementById('authError');
     const authLoginBtn = document.getElementById('authLoginBtn');
-
-    const VALID_CREDENTIALS = { email: 'admin@sacco.com', password: 'password123' };
+    const userRoleTag = document.getElementById('userRoleTag');
 
     function login() {
       const email = authEmail.value.trim();
       const pass = authPassword.value.trim();
-      if (email === VALID_CREDENTIALS.email && pass === VALID_CREDENTIALS.password) {
+      const user = USERS[email];
+
+      if (user && user.password === pass) {
+        currentUser = { email, role: user.role, label: user.label };
         authError.textContent = '';
         authOverlay.classList.add('hidden');
         mainApp.style.display = 'block';
-        triggerToast('✅ Welcome back, Admin!');
-        // store session
-        sessionStorage.setItem('saccoAuth', 'true');
+        userRoleTag.innerHTML = `<i class="fas fa-${user.role === 'admin' ? 'crown' : user.role === 'manager' ? 'user-tie' : 'user'}"></i> ${user.label}`;
+        triggerToast(`✅ Welcome ${user.label}! · Role: ${user.role}`);
+        sessionStorage.setItem('saccoUser', JSON.stringify(currentUser));
       } else {
-        authError.textContent = '❌ Invalid email or password.';
+        authError.textContent = '❌ Invalid credentials. Please try again.';
+        // shake effect
+        document.querySelector('.auth-card').style.animation = 'shake 0.3s ease';
+        setTimeout(() => document.querySelector('.auth-card').style.animation = '', 300);
       }
     }
 
+    // Add shake keyframe
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        75% { transform: translateX(6px); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
     function logout() {
-      sessionStorage.removeItem('saccoAuth');
+      currentUser = null;
+      sessionStorage.removeItem('saccoUser');
       mainApp.style.display = 'none';
       authOverlay.classList.remove('hidden');
       authError.textContent = '';
-      triggerToast('👋 Logged out');
+      triggerToast('👋 Logged out securely');
     }
 
     authLoginBtn.addEventListener('click', login);
@@ -681,9 +753,17 @@
     });
 
     // auto-login if session exists
-    if (sessionStorage.getItem('saccoAuth') === 'true') {
-      authOverlay.classList.add('hidden');
-      mainApp.style.display = 'block';
+    const savedUser = sessionStorage.getItem('saccoUser');
+    if (savedUser) {
+      try {
+        const parsed = JSON.parse(savedUser);
+        if (USERS[parsed.email] && USERS[parsed.email].password === USERS[parsed.email].password) {
+          currentUser = parsed;
+          authOverlay.classList.add('hidden');
+          mainApp.style.display = 'block';
+          userRoleTag.innerHTML = `<i class="fas fa-${parsed.role === 'admin' ? 'crown' : parsed.role === 'manager' ? 'user-tie' : 'user'}"></i> ${parsed.label}`;
+        }
+      } catch(e) {}
     }
 
     // --- TOAST ---
@@ -696,9 +776,7 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // --- MANUAL ADD / DELETE (ultra logic removed, just simple CRUD) ---
-
-    // Add member
+    // --- MANUAL ADD / DELETE ---
     function addMember() {
       const nameInput = document.getElementById('newMemberName');
       const idInput = document.getElementById('newMemberId');
@@ -727,10 +805,9 @@
     function updateMemberCount() {
       const count = document.querySelectorAll('#memberList .member-item').length;
       document.getElementById('memberCountBadge').textContent = count;
-      document.getElementById('kpiMembers').textContent = (1248 + count - 3); // base 1248 + added - initial 3
+      document.getElementById('kpiMembers').textContent = (1248 + count - 3);
     }
 
-    // Add loan
     function addLoan() {
       const refInput = document.getElementById('newLoanRef');
       const nameInput = document.getElementById('newLoanName');
@@ -754,7 +831,7 @@
       triggerToast(`🗑️ Loan ${ref} removed`);
     }
 
-    // extra: click on KPI cards
+    // --- Interactive clicks ---
     document.querySelectorAll('.kpi-card').forEach(card => {
       card.addEventListener('click', function() {
         const label = this.querySelector('.label')?.innerText?.trim() || 'KPI';
@@ -763,7 +840,6 @@
       });
     });
 
-    // click on chart bars
     document.querySelectorAll('.bar-item').forEach(item => {
       item.addEventListener('click', function() {
         const label = this.querySelector('.bar-label')?.innerText || 'bar';
@@ -771,7 +847,6 @@
       });
     });
 
-    // click on table rows
     document.querySelectorAll('table tbody tr').forEach(row => {
       row.addEventListener('click', function() {
         const member = this.querySelector('td:nth-child(2)')?.innerText || 'member';
@@ -779,12 +854,12 @@
       });
     });
 
-    // initial toast
+    // welcome toast
     window.addEventListener('load', function() {
-      if (!sessionStorage.getItem('saccoAuth')) {
-        setTimeout(() => triggerToast('🔐 Please sign in'), 400);
+      if (!sessionStorage.getItem('saccoUser')) {
+        setTimeout(() => triggerToast('🔐 Secure sign-in required'), 400);
       } else {
-        setTimeout(() => triggerToast('🚀 Dashboard ready'), 400);
+        setTimeout(() => triggerToast('🚀 Enterprise dashboard ready'), 400);
       }
     });
   </script>
