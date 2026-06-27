@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
-  <title>SACCO · SaaS Dashboard</title>
+  <title>SACCO · Pro SaaS</title>
   <!-- FontAwesome Icons (Free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -11,7 +11,7 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
@@ -23,6 +23,93 @@
       padding: 1.5rem;
     }
 
+    /* --- AUTH OVERLAY --- */
+    #authOverlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s;
+    }
+    #authOverlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .auth-card {
+      background: white;
+      max-width: 400px;
+      width: 90%;
+      padding: 2.5rem 2rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .auth-card h2 {
+      font-weight: 700;
+      color: #0b2a3b;
+      margin-bottom: 0.25rem;
+    }
+    .auth-card p {
+      color: #53748c;
+      font-size: 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+    .auth-card .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+    .auth-card label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #1f3a4b;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .auth-card input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #dbe1e8;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      background: #f9fbfd;
+      transition: 0.15s;
+    }
+    .auth-card input:focus {
+      outline: none;
+      border-color: #0f6e8a;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(15,110,138,0.15);
+    }
+    .auth-btn {
+      background: #0f6e8a;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem;
+      border-radius: 60px;
+      width: 100%;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-top: 0.5rem;
+    }
+    .auth-btn:hover {
+      background: #0d5f78;
+      transform: scale(1.01);
+    }
+    .auth-error {
+      color: #b34a3a;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      min-height: 1.5rem;
+    }
+
+    /* --- MAIN APP --- */
     .app-container {
       max-width: 1440px;
       width: 100%;
@@ -33,6 +120,7 @@
       transition: all 0.2s;
     }
 
+    /* header */
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -41,7 +129,6 @@
       gap: 1rem;
       margin-bottom: 2rem;
     }
-
     .logo-area h1 {
       font-size: 1.8rem;
       font-weight: 700;
@@ -61,7 +148,6 @@
       font-weight: 500;
       margin-left: 8px;
     }
-
     .header-actions {
       display: flex;
       gap: 0.75rem;
@@ -76,7 +162,6 @@
       font-size: 0.9rem;
       color: #1f3a4b;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
       transition: 0.15s;
     }
     .header-actions button:hover {
@@ -93,14 +178,20 @@
       color: white;
       box-shadow: 0 4px 8px rgba(15, 110, 138, 0.25);
     }
-    .header-actions .btn-primary i {
-      color: white;
-    }
     .header-actions .btn-primary:hover {
       background: #0d5f78;
       transform: scale(1.02);
     }
+    .logout-btn {
+      background: transparent !important;
+      border: 1px solid #dbe1e8 !important;
+      color: #5f7d94 !important;
+    }
+    .logout-btn:hover {
+      background: #f0f4f9 !important;
+    }
 
+    /* KPI grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -112,6 +203,7 @@
       border-radius: 24px;
       padding: 1.25rem 1.2rem;
       border: 1px solid #e9eef3;
+      cursor: default;
       transition: 0.1s;
     }
     .kpi-card .label {
@@ -136,10 +228,8 @@
       align-items: center;
       gap: 4px;
     }
-    .kpi-card .sub i {
-      color: #2f8b6e;
-    }
 
+    /* charts */
     .charts-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -160,15 +250,6 @@
       display: flex;
       justify-content: space-between;
     }
-    .chart-box h4 span {
-      font-weight: 400;
-      color: #6b8ba3;
-      font-size: 0.75rem;
-      background: #eaf1f8;
-      padding: 2px 12px;
-      border-radius: 40px;
-      cursor: default;
-    }
     .bar-group {
       display: flex;
       justify-content: space-around;
@@ -181,7 +262,7 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      cursor: default;
+      cursor: pointer;
     }
     .bar {
       width: 28px;
@@ -191,21 +272,9 @@
       min-height: 12px;
       transition: 0.2s;
     }
-    .bar-item:hover .bar {
-      opacity: 0.8;
-      transform: scaleY(1.02);
-    }
-    .bar-label {
-      font-size: 0.65rem;
-      font-weight: 500;
-      color: #2f5772;
-    }
-    .loan-bar {
-      background: #2f8b6e;
-    }
-    .mini-list {
-      margin-top: 10px;
-    }
+    .loan-bar { background: #2f8b6e; }
+    .bar-label { font-size: 0.65rem; font-weight: 500; color: #2f5772; }
+    .mini-list { margin-top: 10px; }
     .mini-list .row {
       display: flex;
       justify-content: space-between;
@@ -213,10 +282,9 @@
       padding: 5px 0;
       border-bottom: 1px solid #edf2f7;
     }
-    .mini-list .row:last-child {
-      border-bottom: none;
-    }
+    .mini-list .row:last-child { border-bottom: none; }
 
+    /* three col */
     .three-col {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -243,19 +311,11 @@
       padding: 8px 0;
       border-bottom: 1px solid #edf2f7;
       font-size: 0.85rem;
+      align-items: center;
     }
-    .member-item:last-child, .loan-item:last-child {
-      border-bottom: none;
-    }
-    .member-item .id {
-      color: #53748c;
-      font-weight: 500;
-    }
-    .loan-item .ref {
-      color: #1f7b9c;
-      font-weight: 500;
-    }
-
+    .member-item:last-child, .loan-item:last-child { border-bottom: none; }
+    .member-item .id { color: #53748c; font-weight: 500; }
+    .loan-item .ref { color: #1f7b9c; font-weight: 500; }
     .growth-badge {
       background: #ddf1e6;
       padding: 2px 10px;
@@ -264,6 +324,16 @@
       font-weight: 600;
       color: #1a6e52;
     }
+    .delete-btn {
+      color: #b34a3a;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 6px;
+      transition: 0.1s;
+    }
+    .delete-btn:hover { color: #8f3a2c; transform: scale(1.1); }
 
     .table-wrap {
       background: #fafcff;
@@ -327,10 +397,7 @@
       background: #eef4fa;
       border-color: #aec2d4;
     }
-    .report-buttons button i {
-      margin-right: 6px;
-      color: #1f7b9c;
-    }
+    .report-buttons button i { margin-right: 6px; color: #1f7b9c; }
     .export-btn {
       background: #0b2a3b;
       border: none;
@@ -339,16 +406,47 @@
       border-radius: 60px;
       font-weight: 500;
       font-size: 0.8rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
       cursor: pointer;
       transition: 0.1s;
     }
-    .export-btn:hover {
-      background: #1a4055;
-      transform: scale(1.02);
-    }
+    .export-btn:hover { background: #1a4055; transform: scale(1.02); }
 
-    /* Toast notification */
+    /* manual input row */
+    .manual-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      background: #f4f8fc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+    }
+    .manual-row input {
+      flex: 1 1 160px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #dbe1e8;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      background: white;
+    }
+    .manual-row input:focus {
+      outline: none;
+      border-color: #0f6e8a;
+    }
+    .manual-row button {
+      background: #0f6e8a;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .manual-row button:hover { background: #0d5f78; }
+
     .toast {
       position: fixed;
       bottom: 30px;
@@ -368,57 +466,71 @@
       pointer-events: none;
       z-index: 999;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .toast i {
-      color: #8bcb9e;
-      font-size: 1.2rem;
-    }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast i { color: #8bcb9e; font-size: 1.2rem; }
 
     @media (max-width: 880px) {
-      .charts-row { grid-template-columns: 1fr; }
-      .three-col { grid-template-columns: 1fr; }
+      .charts-row, .three-col { grid-template-columns: 1fr; }
       .app-container { padding: 1.5rem; }
+      .manual-row { border-radius: 24px; }
     }
     @media (max-width: 500px) {
       .kpi-grid { grid-template-columns: 1fr 1fr; }
     }
-    .text-muted { color: #5f7d94; }
     .fw-500 { font-weight: 500; }
+    .text-muted { color: #5f7d94; }
   </style>
 </head>
 <body>
-  <div class="app-container">
 
+  <!-- AUTH OVERLAY -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <h2><i class="fas fa-handshake" style="color:#0f6e8a;"></i> SACCO Pro</h2>
+      <p>Sign in to access your dashboard</p>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="authEmail" value="admin@sacco.com" placeholder="admin@sacco.com">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="authPassword" value="password123" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" id="authLoginBtn"><i class="fas fa-lock"></i> Sign In</button>
+      <div id="authError" class="auth-error"></div>
+      <div style="margin-top:1rem; font-size:0.75rem; color:#7b97ae;">demo: admin@sacco.com / password123</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app-container" id="mainApp" style="display:none;">
     <!-- header -->
     <div class="app-header">
       <div class="logo-area">
-        <h1><i class="fas fa-handshake"></i> SACCO <span>v3 · SaaS</span></h1>
-        <div style="font-size:0.8rem; color:#497187; margin-top: 2px;"><i class="fas fa-building"></i> Nairobi · Cooperative</div>
+        <h1><i class="fas fa-handshake"></i> SACCO <span>Pro</span></h1>
+        <div style="font-size:0.8rem; color:#497187;"><i class="fas fa-building"></i> Nairobi · Cooperative</div>
       </div>
       <div class="header-actions">
-        <button onclick="triggerToast('📅 Today\'s overview loaded')"><i class="fas fa-calendar-alt"></i> Today</button>
+        <button onclick="triggerToast('📅 Today\'s overview')"><i class="fas fa-calendar-alt"></i> Today</button>
         <button onclick="triggerToast('📥 Export started')"><i class="fas fa-download"></i> Export</button>
-        <button class="btn-primary" onclick="triggerToast('✏️ Add member form opened')"><i class="fas fa-user-plus"></i> Add Member</button>
+        <button class="btn-primary" onclick="triggerToast('✏️ Add member form')"><i class="fas fa-user-plus"></i> Add Member</button>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
       </div>
     </div>
 
     <!-- KPI -->
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="label"><i class="fas fa-users" style="margin-right:6px;"></i>Total Members</div><div class="value">1,248</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> +12 this month</div></div>
+      <div class="kpi-card"><div class="label"><i class="fas fa-users"></i>Total Members</div><div class="value" id="kpiMembers">1,248</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> +12 this month</div></div>
       <div class="kpi-card"><div class="label"><i class="fas fa-coins"></i> Total Savings</div><div class="value">KES 24.6M</div><div class="sub"><i class="fas fa-chart-line"></i> +3.2%</div></div>
       <div class="kpi-card"><div class="label"><i class="fas fa-hand-holding-usd"></i> Active Loans</div><div class="value">342</div><div class="sub"><i class="fas fa-circle" style="color:#2f8b6e; font-size:0.5rem;"></i> 84% on time</div></div>
       <div class="kpi-card"><div class="label"><i class="fas fa-credit-card"></i> Repayments Today</div><div class="value">KES 480K</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> +8% vs yesterday</div></div>
       <div class="kpi-card"><div class="label"><i class="fas fa-piggy-bank"></i> Deposits This Month</div><div class="value">KES 3.2M</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> 12% higher</div></div>
     </div>
 
-    <!-- Charts row: Savings Growth & Loan Disbursement -->
+    <!-- Charts -->
     <div class="charts-row">
       <div class="chart-box">
-        <h4><span><i class="fas fa-chart-simple" style="margin-right:6px;"></i> Savings Growth</span> <span>Daily · Weekly · Monthly</span></h4>
+        <h4><span><i class="fas fa-chart-simple"></i> Savings Growth</span> <span>Daily</span></h4>
         <div class="bar-group">
           <div class="bar-item"><div class="bar" style="height:68px;"></div><span class="bar-label">Mon</span></div>
           <div class="bar-item"><div class="bar" style="height:44px;"></div><span class="bar-label">Tue</span></div>
@@ -428,7 +540,7 @@
           <div class="bar-item"><div class="bar" style="height:34px;"></div><span class="bar-label">Sat</span></div>
           <div class="bar-item"><div class="bar" style="height:62px;"></div><span class="bar-label">Sun</span></div>
         </div>
-        <div class="mini-list" style="margin-top:12px;">
+        <div class="mini-list">
           <div class="row"><span><i class="fas fa-arrow-up" style="color:#1f7b9c;"></i> This week</span> <span class="fw-500">KES 1.28M</span></div>
           <div class="row"><span><i class="fas fa-calendar-week"></i> Last week</span> <span>KES 1.04M</span></div>
         </div>
@@ -448,48 +560,61 @@
       </div>
     </div>
 
-    <!-- three column: Loans Issued, Add Member, Loan Applications -->
+    <!-- three col with manual input & delete -->
     <div class="three-col">
       <div class="card-panel">
-        <h4><i class="fas fa-calendar-check" style="margin-right:6px;"></i> Loans Issued <span class="growth-badge">+14%</span></h4>
-        <div class="member-item"><span>Jan</span> <span class="fw-500">KES 2.1M</span></div>
-        <div class="member-item"><span>Feb</span> <span class="fw-500">KES 1.9M</span></div>
-        <div class="member-item"><span>Mar</span> <span class="fw-500">KES 2.8M</span></div>
-        <div class="member-item"><span>Apr</span> <span class="fw-500">KES 2.2M</span></div>
-        <div class="member-item"><span>May</span> <span class="fw-500">KES 3.4M</span></div>
+        <h4><i class="fas fa-calendar-check"></i> Loans Issued <span class="growth-badge">+14%</span></h4>
+        <div id="loansIssuedList">
+          <div class="member-item"><span>Jan</span> <span class="fw-500">KES 2.1M</span></div>
+          <div class="member-item"><span>Feb</span> <span class="fw-500">KES 1.9M</span></div>
+          <div class="member-item"><span>Mar</span> <span class="fw-500">KES 2.8M</span></div>
+          <div class="member-item"><span>Apr</span> <span class="fw-500">KES 2.2M</span></div>
+          <div class="member-item"><span>May</span> <span class="fw-500">KES 3.4M</span></div>
+        </div>
       </div>
       <div class="card-panel">
-        <h4><i class="fas fa-user-plus" style="margin-right:6px;"></i> Add Member</h4>
-        <div class="member-item"><span class="id">ID 1045</span> <span>John Kamau</span> <i class="fas fa-chevron-right" style="cursor:pointer;" onclick="triggerToast('👤 John Kamau selected')"></i></div>
-        <div class="member-item"><span class="id">ID 1052</span> <span>Mary Achieng</span> <i class="fas fa-chevron-right" style="cursor:pointer;" onclick="triggerToast('👤 Mary Achieng selected')"></i></div>
-        <div class="member-item"><span class="id">ID 1052</span> <span>Mary Achieng</span> <i class="fas fa-chevron-right" style="cursor:pointer;" onclick="triggerToast('👤 Mary Achieng selected')"></i></div>
-        <div class="member-item"><span class="id">ID 1045</span> <span>John Kamau</span> <i class="fas fa-chevron-right" style="cursor:pointer;" onclick="triggerToast('👤 John Kamau selected')"></i></div>
-        <div class="member-item"><span class="id">ID 1052</span> <span>Mary Achieng</span> <i class="fas fa-chevron-right" style="cursor:pointer;" onclick="triggerToast('👤 Mary Achieng selected')"></i></div>
-        <div style="margin-top:6px; font-size:0.8rem; color:#1f7b9c; cursor:pointer;" onclick="triggerToast('📋 Showing all members')"><i class="fas fa-plus-circle"></i> view all</div>
+        <h4><i class="fas fa-user-plus"></i> Members <span class="growth-badge" id="memberCountBadge">5</span></h4>
+        <div id="memberList">
+          <div class="member-item" data-id="1045"><span class="id">ID 1045</span> <span>John Kamau</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
+          <div class="member-item" data-id="1052"><span class="id">ID 1052</span> <span>Mary Achieng</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
+          <div class="member-item" data-id="1053"><span class="id">ID 1053</span> <span>Alice Njoroge</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
+        </div>
+        <!-- manual add -->
+        <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
+          <input type="text" id="newMemberName" placeholder="Full name" style="flex:2;">
+          <input type="text" id="newMemberId" placeholder="ID (e.g. 1060)" style="flex:1;">
+          <button onclick="addMember()"><i class="fas fa-plus"></i> Add</button>
+        </div>
       </div>
       <div class="card-panel">
-        <h4><i class="fas fa-file-signature" style="margin-right:6px;"></i> Loan Applications</h4>
-        <div class="loan-item"><span class="ref">LN204</span> <span>Jane Mwangi</span> <span class="growth-badge" style="background:#f0e6d9;">pending</span></div>
-        <div class="loan-item"><span class="ref">LN198</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span></div>
-        <div class="loan-item"><span class="ref">LN19B</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span></div>
-        <div style="margin-top:10px; font-size:0.8rem; color:#497187; cursor:pointer;" onclick="triggerToast('📄 2 new loan applications')"><i class="fas fa-clock"></i> 2 new applications</div>
+        <h4><i class="fas fa-file-signature"></i> Loan Applications</h4>
+        <div id="loanAppList">
+          <div class="loan-item" data-ref="LN204"><span class="ref">LN204</span> <span>Jane Mwangi</span> <span class="growth-badge" style="background:#f0e6d9;">pending</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
+          <div class="loan-item" data-ref="LN198"><span class="ref">LN198</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
+          <div class="loan-item" data-ref="LN19B"><span class="ref">LN19B</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
+        </div>
+        <!-- manual add loan -->
+        <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
+          <input type="text" id="newLoanRef" placeholder="Ref (e.g. LN210)" style="flex:1;">
+          <input type="text" id="newLoanName" placeholder="Member name" style="flex:2;">
+          <button onclick="addLoan()"><i class="fas fa-plus"></i> Add</button>
+        </div>
       </div>
     </div>
 
-    <!-- Member Growth + Recent Members combined row -->
+    <!-- Member Growth + Recent Members -->
     <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.8rem; margin-bottom: 2rem;">
       <div class="card-panel" style="margin-bottom:0;">
         <h4><i class="fas fa-chart-pie"></i> Member Growth</h4>
         <div class="member-item"><span>Mar</span> <span class="fw-500">1,184</span> <span class="growth-badge">+2%</span></div>
         <div class="member-item"><span>May</span> <span class="fw-500">1,210</span> <span class="growth-badge">+1.8%</span></div>
         <div class="member-item"><span>May</span> <span class="fw-500">1,248</span> <span class="growth-badge" style="background:#c2e0d4;">+3.1%</span></div>
-        <div style="margin-top:8px; font-size:0.7rem; color:#4b6d84;"><i class="fas fa-users"></i> +64 net new</div>
       </div>
-      <div class="table-wrap" style="margin-bottom:0; border-radius:24px;">
+      <div class="table-wrap" style="margin-bottom:0;">
         <h4><i class="fas fa-list-ul"></i> Recent Members Activity</h4>
         <table>
           <thead><tr><th>Date</th><th>Member</th><th>Type</th><th>Amount</th></tr></thead>
-          <tbody>
+          <tbody id="activityTableBody">
             <tr><td>12 Mar</td><td>Mary Achieng</td><td><span class="badge-deposit">Deposit</span></td><td>KES 5,000</td></tr>
             <tr><td>12 Mar</td><td>John Kamau</td><td><span class="badge-repayment">Loan Repayment</span></td><td>KES 3,000</td></tr>
             <tr><td>11 Mar</td><td>Alice Njoroge</td><td><span class="badge-withdrawal">Withdrawal</span></td><td>KES 2,500</td></tr>
@@ -498,78 +623,169 @@
       </div>
     </div>
 
-    <!-- Reports & Analytics footer -->
+    <!-- Reports -->
     <div class="reports-footer">
       <div class="report-buttons">
-        <button onclick="triggerToast('📊 Member report generated')"><i class="fas fa-address-card"></i> Member Report</button>
-        <button onclick="triggerToast('📊 Loan report generated')"><i class="fas fa-file-invoice-dollar"></i> Loan Report</button>
-        <button onclick="triggerToast('📊 Savings report generated')"><i class="fas fa-piggy-bank"></i> Savings Report</button>
-        <button onclick="triggerToast('📊 Profit & Loss report generated')"><i class="fas fa-chart-bar"></i> Profit & Loss</button>
+        <button onclick="triggerToast('📊 Member report')"><i class="fas fa-address-card"></i> Member Report</button>
+        <button onclick="triggerToast('📊 Loan report')"><i class="fas fa-file-invoice-dollar"></i> Loan Report</button>
+        <button onclick="triggerToast('📊 Savings report')"><i class="fas fa-piggy-bank"></i> Savings Report</button>
+        <button onclick="triggerToast('📊 P&L report')"><i class="fas fa-chart-bar"></i> Profit & Loss</button>
       </div>
-      <button class="export-btn" onclick="triggerToast('📤 Data exported successfully')"><i class="fas fa-file-export"></i> Export</button>
+      <button class="export-btn" onclick="triggerToast('📤 Exported')"><i class="fas fa-file-export"></i> Export</button>
     </div>
-
-    <!-- tiny footer note -->
-    <div style="margin-top: 1.8rem; font-size: 0.7rem; text-align: right; color: #7b97ae; border-top: 1px solid #e3ebf3; padding-top: 1rem;">
-      <i class="fas fa-database"></i> SACCO SaaS · real-time data · v2.0
+    <div style="margin-top:1.8rem; font-size:0.7rem; text-align:right; color:#7b97ae; border-top:1px solid #e3ebf3; padding-top:1rem;">
+      <i class="fas fa-database"></i> SACCO Pro · secure · v3.0
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast">
-    <i class="fas fa-check-circle"></i>
-    <span id="toastMessage">Action completed</span>
-  </div>
+  <!-- TOAST -->
+  <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMessage">Done</span></div>
 
   <script>
-    // Toast system
-    let toastTimer = null;
+    // --- AUTH SYSTEM ---
+    const authOverlay = document.getElementById('authOverlay');
+    const mainApp = document.getElementById('mainApp');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authError = document.getElementById('authError');
+    const authLoginBtn = document.getElementById('authLoginBtn');
 
-    function triggerToast(message) {
-      const toast = document.getElementById('toast');
-      const msgSpan = document.getElementById('toastMessage');
-      msgSpan.textContent = message;
-      toast.classList.add('show');
-      
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2800);
+    const VALID_CREDENTIALS = { email: 'admin@sacco.com', password: 'password123' };
+
+    function login() {
+      const email = authEmail.value.trim();
+      const pass = authPassword.value.trim();
+      if (email === VALID_CREDENTIALS.email && pass === VALID_CREDENTIALS.password) {
+        authError.textContent = '';
+        authOverlay.classList.add('hidden');
+        mainApp.style.display = 'block';
+        triggerToast('✅ Welcome back, Admin!');
+        // store session
+        sessionStorage.setItem('saccoAuth', 'true');
+      } else {
+        authError.textContent = '❌ Invalid email or password.';
+      }
     }
 
-    // Extra interactive demo: click on any KPI card shows summary
-    document.querySelectorAll('.kpi-card').forEach((card, index) => {
-      card.style.cursor = 'pointer';
+    function logout() {
+      sessionStorage.removeItem('saccoAuth');
+      mainApp.style.display = 'none';
+      authOverlay.classList.remove('hidden');
+      authError.textContent = '';
+      triggerToast('👋 Logged out');
+    }
+
+    authLoginBtn.addEventListener('click', login);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !authOverlay.classList.contains('hidden')) login();
+    });
+
+    // auto-login if session exists
+    if (sessionStorage.getItem('saccoAuth') === 'true') {
+      authOverlay.classList.add('hidden');
+      mainApp.style.display = 'block';
+    }
+
+    // --- TOAST ---
+    let toastTimer = null;
+    function triggerToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // --- MANUAL ADD / DELETE (ultra logic removed, just simple CRUD) ---
+
+    // Add member
+    function addMember() {
+      const nameInput = document.getElementById('newMemberName');
+      const idInput = document.getElementById('newMemberId');
+      const name = nameInput.value.trim();
+      const id = idInput.value.trim();
+      if (!name || !id) { triggerToast('⚠️ Please enter both name and ID'); return; }
+      const list = document.getElementById('memberList');
+      const div = document.createElement('div');
+      div.className = 'member-item';
+      div.dataset.id = id;
+      div.innerHTML = `<span class="id">ID ${id}</span> <span>${name}</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button>`;
+      list.appendChild(div);
+      updateMemberCount();
+      nameInput.value = ''; idInput.value = '';
+      triggerToast(`✅ Member ${name} (ID ${id}) added`);
+    }
+
+    function deleteMember(btn) {
+      const item = btn.closest('.member-item');
+      const name = item.querySelector('span:last-child')?.textContent || 'member';
+      item.remove();
+      updateMemberCount();
+      triggerToast(`🗑️ ${name} removed`);
+    }
+
+    function updateMemberCount() {
+      const count = document.querySelectorAll('#memberList .member-item').length;
+      document.getElementById('memberCountBadge').textContent = count;
+      document.getElementById('kpiMembers').textContent = (1248 + count - 3); // base 1248 + added - initial 3
+    }
+
+    // Add loan
+    function addLoan() {
+      const refInput = document.getElementById('newLoanRef');
+      const nameInput = document.getElementById('newLoanName');
+      const ref = refInput.value.trim();
+      const name = nameInput.value.trim();
+      if (!ref || !name) { triggerToast('⚠️ Enter reference and name'); return; }
+      const list = document.getElementById('loanAppList');
+      const div = document.createElement('div');
+      div.className = 'loan-item';
+      div.dataset.ref = ref;
+      div.innerHTML = `<span class="ref">${ref}</span> <span>${name}</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button>`;
+      list.appendChild(div);
+      refInput.value = ''; nameInput.value = '';
+      triggerToast(`✅ Loan ${ref} added for ${name}`);
+    }
+
+    function deleteLoan(btn) {
+      const item = btn.closest('.loan-item');
+      const ref = item.querySelector('.ref')?.textContent || 'loan';
+      item.remove();
+      triggerToast(`🗑️ Loan ${ref} removed`);
+    }
+
+    // extra: click on KPI cards
+    document.querySelectorAll('.kpi-card').forEach(card => {
       card.addEventListener('click', function() {
         const label = this.querySelector('.label')?.innerText?.trim() || 'KPI';
         const value = this.querySelector('.value')?.innerText?.trim() || '';
-        triggerToast(`📈 ${label}: ${value} (detail view)`);
+        triggerToast(`📈 ${label}: ${value}`);
       });
     });
 
-    // Click on chart bars to show details
-    document.querySelectorAll('.bar-item').forEach((item) => {
-      item.style.cursor = 'pointer';
+    // click on chart bars
+    document.querySelectorAll('.bar-item').forEach(item => {
       item.addEventListener('click', function() {
         const label = this.querySelector('.bar-label')?.innerText || 'bar';
-        triggerToast(`📊 ${label} detail clicked`);
+        triggerToast(`📊 ${label} detail`);
       });
     });
 
-    // Click on table rows for member detail
-    document.querySelectorAll('table tbody tr').forEach((row) => {
-      row.style.cursor = 'pointer';
+    // click on table rows
+    document.querySelectorAll('table tbody tr').forEach(row => {
       row.addEventListener('click', function() {
         const member = this.querySelector('td:nth-child(2)')?.innerText || 'member';
-        triggerToast(`👤 ${member} · transaction details`);
+        triggerToast(`👤 ${member} · transaction detail`);
       });
     });
 
-    // Initial toast to show interactivity
+    // initial toast
     window.addEventListener('load', function() {
-      setTimeout(() => {
-        triggerToast('👋 Welcome! Click anything to interact.');
-      }, 600);
+      if (!sessionStorage.getItem('saccoAuth')) {
+        setTimeout(() => triggerToast('🔐 Please sign in'), 400);
+      } else {
+        setTimeout(() => triggerToast('🚀 Dashboard ready'), 400);
+      }
     });
   </script>
 </body>
