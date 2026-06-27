@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
-  <title>SACCO · Pro Auth</title>
+  <title>SACCO · Ultra Pro</title>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -15,20 +15,20 @@
     }
 
     body {
-      background: #f4f7fc;
+      background: #f0f4f9;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
       padding: 1.5rem;
     }
 
-    /* --- AUTH OVERLAY (PRO) --- */
+    /* --- AUTH OVERLAY (ULTRA PRO) --- */
     #authOverlay {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4);
-      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -41,11 +41,11 @@
     }
     .auth-card {
       background: white;
-      max-width: 420px;
+      max-width: 440px;
       width: 90%;
-      padding: 2.8rem 2rem 2.2rem;
+      padding: 3rem 2rem 2.2rem;
       border-radius: 48px;
-      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.3);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -55,21 +55,21 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 5px;
-      background: linear-gradient(90deg, #0f6e8a, #2f8b6e, #0f6e8a);
-      background-size: 200% 100%;
-      animation: shimmer 3s infinite;
+      background: linear-gradient(90deg, #0f6e8a, #2f8b6e, #e67e22, #0f6e8a);
+      background-size: 300% 100%;
+      animation: shimmer 4s infinite;
     }
     @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
+      0% { background-position: -300% 0; }
+      100% { background-position: 300% 0; }
     }
     .auth-card .pro-badge {
-      background: #0f6e8a;
+      background: linear-gradient(135deg, #0f6e8a, #2f8b6e);
       color: white;
       font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      padding: 4px 16px;
+      padding: 4px 20px;
       border-radius: 40px;
       display: inline-block;
       margin-bottom: 0.5rem;
@@ -79,7 +79,7 @@
       font-weight: 700;
       color: #0b2a3b;
       margin-bottom: 0.25rem;
-      font-size: 1.8rem;
+      font-size: 2rem;
     }
     .auth-card h2 i { color: #0f6e8a; margin-right: 6px; }
     .auth-card .subtitle {
@@ -129,7 +129,7 @@
       padding-left: 48px;
     }
     .auth-btn {
-      background: #0f6e8a;
+      background: linear-gradient(135deg, #0f6e8a, #2f8b6e);
       border: none;
       color: white;
       font-weight: 700;
@@ -140,12 +140,11 @@
       cursor: pointer;
       transition: 0.15s;
       margin-top: 0.5rem;
-      box-shadow: 0 4px 12px rgba(15,110,138,0.3);
+      box-shadow: 0 4px 16px rgba(15,110,138,0.35);
     }
     .auth-btn:hover {
-      background: #0d5f78;
-      transform: scale(1.01);
-      box-shadow: 0 6px 16px rgba(15,110,138,0.4);
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px rgba(15,110,138,0.45);
     }
     .auth-error {
       color: #b34a3a;
@@ -173,13 +172,12 @@
 
     /* --- MAIN APP --- */
     .app-container {
-      max-width: 1440px;
+      max-width: 1480px;
       width: 100%;
       background: white;
       border-radius: 32px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
       padding: 2rem 2rem 2.5rem;
-      transition: all 0.2s;
     }
 
     .app-header {
@@ -199,11 +197,11 @@
     .logo-area h1 i { color: #0f6e8a; margin-right: 8px; }
     .logo-area .role-tag {
       font-size: 0.7rem;
-      background: #0f6e8a;
+      background: linear-gradient(135deg, #0f6e8a, #2f8b6e);
       color: white;
-      padding: 2px 14px;
+      padding: 2px 16px;
       border-radius: 40px;
-      font-weight: 600;
+      font-weight: 700;
       margin-left: 8px;
       letter-spacing: 0.03em;
     }
@@ -229,12 +227,12 @@
     }
     .header-actions button i { margin-right: 6px; color: #1f7b9c; }
     .header-actions .btn-primary {
-      background: #0f6e8a;
+      background: linear-gradient(135deg, #0f6e8a, #2f8b6e);
       border: none;
       color: white;
-      box-shadow: 0 4px 8px rgba(15, 110, 138, 0.25);
+      box-shadow: 0 4px 12px rgba(15,110,138,0.3);
     }
-    .header-actions .btn-primary:hover { background: #0d5f78; transform: scale(1.02); }
+    .header-actions .btn-primary:hover { transform: scale(1.02); }
     .logout-btn {
       background: transparent !important;
       border: 1px solid #dbe1e8 !important;
@@ -242,6 +240,39 @@
     }
     .logout-btn:hover { background: #f0f4f9 !important; }
 
+    /* Tab Navigation */
+    .tab-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #eef2f7;
+      padding-bottom: 0.5rem;
+    }
+    .tab-nav button {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #53748c;
+      cursor: pointer;
+      transition: 0.15s;
+      position: relative;
+    }
+    .tab-nav button:hover { background: #f0f4f9; color: #0b2a3b; }
+    .tab-nav button.active {
+      background: #0f6e8a;
+      color: white;
+      box-shadow: 0 4px 12px rgba(15,110,138,0.25);
+    }
+    .tab-nav button i { margin-right: 6px; }
+    .tab-content { display: none; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -279,98 +310,51 @@
       gap: 4px;
     }
 
-    .charts-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.8rem;
-      margin-bottom: 2rem;
-    }
-    .chart-box {
+    /* Data Tables */
+    .data-table-wrap {
       background: #fafcff;
       border-radius: 24px;
-      padding: 1.2rem 1.2rem 1rem;
+      padding: 1.2rem 0.2rem 0.8rem;
       border: 1px solid #eef2f7;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
     }
-    .chart-box h4 {
+    .data-table-wrap h4 {
+      padding: 0 1.2rem 0.6rem;
       font-weight: 600;
       color: #1d3b4e;
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
       display: flex;
       justify-content: space-between;
-    }
-    .bar-group {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-      height: 110px;
-      margin-top: 6px;
-    }
-    .bar-item {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      cursor: pointer;
     }
-    .bar {
-      width: 28px;
+    .data-table-wrap h4 .badge-count {
       background: #0f6e8a;
-      border-radius: 12px 12px 4px 4px;
-      height: 40px;
-      min-height: 12px;
-      transition: 0.2s;
+      color: white;
+      padding: 2px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
     }
-    .loan-bar { background: #2f8b6e; }
-    .bar-label { font-size: 0.65rem; font-weight: 500; color: #2f5772; }
-    .mini-list { margin-top: 10px; }
-    .mini-list .row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      padding: 5px 0;
-      border-bottom: 1px solid #edf2f7;
-    }
-    .mini-list .row:last-child { border-bottom: none; }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1.8rem;
-      margin-bottom: 2rem;
-    }
-    .card-panel {
-      background: #fafcff;
-      border-radius: 24px;
-      padding: 1.2rem 1rem 1rem;
-      border: 1px solid #eef2f7;
-    }
-    .card-panel h4 {
-      font-weight: 600;
-      color: #1d3b4e;
-      font-size: 0.95rem;
-      margin-bottom: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    .member-item, .loan-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #edf2f7;
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 0.85rem;
-      align-items: center;
     }
-    .member-item:last-child, .loan-item:last-child { border-bottom: none; }
-    .member-item .id { color: #53748c; font-weight: 500; }
-    .loan-item .ref { color: #1f7b9c; font-weight: 500; }
-    .growth-badge {
-      background: #ddf1e6;
-      padding: 2px 10px;
-      border-radius: 30px;
-      font-size: 0.7rem;
+    th {
+      text-align: left;
+      padding: 0.7rem 1.2rem;
+      color: #3a617a;
       font-weight: 600;
-      color: #1a6e52;
+      border-bottom: 2px solid #e4ebf2;
+      background: #f4f8fc;
+    }
+    td {
+      padding: 0.7rem 1.2rem;
+      border-bottom: 1px solid #eef4f9;
+      color: #1d3647;
+    }
+    td .actions {
+      display: flex;
+      gap: 8px;
     }
     .delete-btn {
       color: #b34a3a;
@@ -382,107 +366,58 @@
       transition: 0.1s;
     }
     .delete-btn:hover { color: #8f3a2c; transform: scale(1.1); }
-
-    .table-wrap {
-      background: #fafcff;
-      border-radius: 24px;
-      padding: 1.2rem 0.2rem 0.8rem;
-      border: 1px solid #eef2f7;
-      margin-bottom: 2rem;
-      overflow-x: auto;
+    .edit-btn {
+      color: #1f7b9c;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 6px;
+      transition: 0.1s;
     }
-    .table-wrap h4 { padding: 0 1.2rem 0.6rem; font-weight: 600; color: #1d3b4e; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-    th {
-      text-align: left;
-      padding: 0.7rem 1.2rem;
-      color: #3a617a;
-      font-weight: 600;
-      border-bottom: 1px solid #e4ebf2;
-    }
-    td {
-      padding: 0.7rem 1.2rem;
-      border-bottom: 1px solid #eef4f9;
-      color: #1d3647;
-    }
+    .edit-btn:hover { color: #0d5f78; transform: scale(1.1); }
     .badge-deposit { background: #ddf1e6; color: #1a6e52; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
     .badge-repayment { background: #dceaf5; color: #1f5f7a; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
     .badge-withdrawal { background: #f7e9e6; color: #964b3a; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
-
-    .reports-footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      margin-top: 0.5rem;
-    }
-    .report-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-    .report-buttons button {
-      background: white;
-      border: 1px solid #d3dee8;
-      padding: 0.5rem 1.2rem;
-      border-radius: 60px;
-      font-weight: 500;
-      font-size: 0.8rem;
-      color: #1a3b4e;
-      cursor: pointer;
-      transition: 0.1s;
-    }
-    .report-buttons button:hover { background: #eef4fa; border-color: #aec2d4; }
-    .report-buttons button i { margin-right: 6px; color: #1f7b9c; }
-    .export-btn {
-      background: #0b2a3b;
-      border: none;
-      color: white;
-      padding: 0.5rem 1.8rem;
-      border-radius: 60px;
-      font-weight: 500;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: 0.1s;
-    }
-    .export-btn:hover { background: #1a4055; transform: scale(1.02); }
+    .badge-pending { background: #f0e6d9; color: #8f5a3a; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
+    .badge-review { background: #d9ecf0; color: #1a5d7a; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
+    .badge-approved { background: #ddf1e6; color: #1a6e52; padding: 2px 12px; border-radius: 30px; font-weight: 500; }
 
     .manual-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.8rem;
-      margin-bottom: 1.2rem;
-      background: #f4f8fc;
       padding: 0.8rem 1.2rem;
+      background: #f4f8fc;
       border-radius: 60px;
+      margin-top: 1rem;
     }
-    .manual-row input {
-      flex: 1 1 120px;
+    .manual-row input, .manual-row select {
+      flex: 1 1 140px;
       padding: 0.5rem 1rem;
       border: 1px solid #dbe1e8;
       border-radius: 40px;
       font-size: 0.85rem;
       background: white;
+      min-width: 100px;
     }
-    .manual-row input:focus { outline: none; border-color: #0f6e8a; }
+    .manual-row input:focus, .manual-row select:focus {
+      outline: none;
+      border-color: #0f6e8a;
+    }
     .manual-row button {
-      background: #0f6e8a;
+      background: linear-gradient(135deg, #0f6e8a, #2f8b6e);
       border: none;
       color: white;
-      padding: 0.5rem 1.4rem;
+      padding: 0.5rem 1.6rem;
       border-radius: 40px;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
       transition: 0.1s;
     }
-    .manual-row button:hover { background: #0d5f78; }
+    .manual-row button:hover { transform: scale(1.02); }
 
     .toast {
       position: fixed;
@@ -490,41 +425,42 @@
       right: 30px;
       background: #1f3a4b;
       color: white;
-      padding: 14px 24px;
+      padding: 14px 28px;
       border-radius: 60px;
       font-size: 0.9rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       opacity: 0;
       transform: translateY(20px);
       transition: 0.25s ease;
       pointer-events: none;
       z-index: 999;
+      max-width: 90%;
     }
     .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .toast i { color: #8bcb9e; font-size: 1.2rem; }
 
     @media (max-width: 880px) {
-      .charts-row, .three-col { grid-template-columns: 1fr; }
       .app-container { padding: 1.5rem; }
+      .manual-row { border-radius: 24px; }
     }
-    @media (max-width: 500px) {
+    @media (max-width: 600px) {
       .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .tab-nav button { padding: 0.4rem 1rem; font-size: 0.75rem; }
     }
     .fw-500 { font-weight: 500; }
   </style>
 </head>
 <body>
 
-  <!-- AUTH OVERLAY (PRO) -->
+  <!-- AUTH OVERLAY -->
   <div id="authOverlay">
     <div class="auth-card">
-      <div class="pro-badge"><i class="fas fa-crown"></i> PRO</div>
+      <div class="pro-badge"><i class="fas fa-crown"></i> ULTRA PRO</div>
       <h2><i class="fas fa-handshake"></i> SACCO</h2>
-      <div class="subtitle">Secure · Role-based · Enterprise</div>
-
+      <div class="subtitle">Enterprise · Advanced Analytics</div>
       <div class="input-group">
         <label><i class="fas fa-envelope"></i> Email</label>
         <div class="input-icon">
@@ -539,10 +475,8 @@
           <input type="password" id="authPassword" value="password123" placeholder="••••••••">
         </div>
       </div>
-
       <button class="auth-btn" id="authLoginBtn"><i class="fas fa-shield-alt"></i> Secure Sign In</button>
       <div id="authError" class="auth-error"></div>
-
       <div class="auth-footer">
         <span class="role-badge"><i class="fas fa-user-shield"></i> Admin</span>
         <span class="role-badge" style="background:#ddf1e6; color:#1a6e52;"><i class="fas fa-user-tie"></i> Manager</span>
@@ -554,10 +488,11 @@
 
   <!-- MAIN APP -->
   <div class="app-container" id="mainApp" style="display:none;">
+    <!-- Header -->
     <div class="app-header">
       <div class="logo-area">
         <h1><i class="fas fa-handshake"></i> SACCO <span class="role-tag" id="userRoleTag"><i class="fas fa-crown"></i> ADMIN</span></h1>
-        <div style="font-size:0.8rem; color:#497187;"><i class="fas fa-building"></i> Nairobi · Enterprise</div>
+        <div style="font-size:0.8rem; color:#497187;"><i class="fas fa-building"></i> Nairobi · Ultra Pro</div>
       </div>
       <div class="header-actions">
         <button onclick="triggerToast('📅 Today\'s overview')"><i class="fas fa-calendar-alt"></i> Today</button>
@@ -576,112 +511,145 @@
       <div class="kpi-card"><div class="label"><i class="fas fa-piggy-bank"></i> Deposits This Month</div><div class="value">KES 3.2M</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> 12% higher</div></div>
     </div>
 
-    <!-- Charts -->
-    <div class="charts-row">
-      <div class="chart-box">
-        <h4><span><i class="fas fa-chart-simple"></i> Savings Growth</span> <span>Daily</span></h4>
-        <div class="bar-group">
-          <div class="bar-item"><div class="bar" style="height:68px;"></div><span class="bar-label">Mon</span></div>
-          <div class="bar-item"><div class="bar" style="height:44px;"></div><span class="bar-label">Tue</span></div>
-          <div class="bar-item"><div class="bar" style="height:92px;"></div><span class="bar-label">Wed</span></div>
-          <div class="bar-item"><div class="bar" style="height:56px;"></div><span class="bar-label">Thu</span></div>
-          <div class="bar-item"><div class="bar" style="height:78px;"></div><span class="bar-label">Fri</span></div>
-          <div class="bar-item"><div class="bar" style="height:34px;"></div><span class="bar-label">Sat</span></div>
-          <div class="bar-item"><div class="bar" style="height:62px;"></div><span class="bar-label">Sun</span></div>
-        </div>
-        <div class="mini-list">
-          <div class="row"><span><i class="fas fa-arrow-up" style="color:#1f7b9c;"></i> This week</span> <span class="fw-500">KES 1.28M</span></div>
-          <div class="row"><span><i class="fas fa-calendar-week"></i> Last week</span> <span>KES 1.04M</span></div>
-        </div>
-      </div>
-      <div class="chart-box">
-        <h4><span><i class="fas fa-hand-holding-usd"></i> Loan Disbursement</span> <span>KES</span></h4>
-        <div class="bar-group">
-          <div class="bar-item"><div class="bar loan-bar" style="height:60px;"></div><span class="bar-label">$25K</span></div>
-          <div class="bar-item"><div class="bar loan-bar" style="height:88px;"></div><span class="bar-label">$20K</span></div>
-          <div class="bar-item"><div class="bar loan-bar" style="height:44px;"></div><span class="bar-label">$15K</span></div>
-          <div class="bar-item"><div class="bar loan-bar" style="height:30px;"></div><span class="bar-label">$8K</span></div>
-        </div>
-        <div class="mini-list">
-          <div class="row"><span>Total disbursed</span> <span class="fw-500">KES 6.4M</span></div>
-          <div class="row"><span>Average loan</span> <span>KES 18.7K</span></div>
-        </div>
-      </div>
+    <!-- TAB NAVIGATION -->
+    <div class="tab-nav">
+      <button class="active" data-tab="tab1"><i class="fas fa-users"></i> Members</button>
+      <button data-tab="tab2"><i class="fas fa-hand-holding-usd"></i> Loans</button>
+      <button data-tab="tab3"><i class="fas fa-coins"></i> Savings</button>
+      <button data-tab="tab4"><i class="fas fa-file-invoice"></i> Transactions</button>
+      <button data-tab="tab5"><i class="fas fa-chart-pie"></i> Analytics</button>
     </div>
 
-    <!-- Three col with manual add/delete -->
-    <div class="three-col">
-      <div class="card-panel">
-        <h4><i class="fas fa-calendar-check"></i> Loans Issued <span class="growth-badge">+14%</span></h4>
-        <div id="loansIssuedList">
-          <div class="member-item"><span>Jan</span> <span class="fw-500">KES 2.1M</span></div>
-          <div class="member-item"><span>Feb</span> <span class="fw-500">KES 1.9M</span></div>
-          <div class="member-item"><span>Mar</span> <span class="fw-500">KES 2.8M</span></div>
-          <div class="member-item"><span>Apr</span> <span class="fw-500">KES 2.2M</span></div>
-          <div class="member-item"><span>May</span> <span class="fw-500">KES 3.4M</span></div>
-        </div>
-      </div>
-      <div class="card-panel">
-        <h4><i class="fas fa-user-plus"></i> Members <span class="growth-badge" id="memberCountBadge">3</span></h4>
-        <div id="memberList">
-          <div class="member-item" data-id="1045"><span class="id">ID 1045</span> <span>John Kamau</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
-          <div class="member-item" data-id="1052"><span class="id">ID 1052</span> <span>Mary Achieng</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
-          <div class="member-item" data-id="1053"><span class="id">ID 1053</span> <span>Alice Njoroge</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button></div>
-        </div>
-        <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
-          <input type="text" id="newMemberName" placeholder="Full name" style="flex:2;">
-          <input type="text" id="newMemberId" placeholder="ID (e.g. 1060)" style="flex:1;">
-          <button onclick="addMember()"><i class="fas fa-plus"></i> Add</button>
-        </div>
-      </div>
-      <div class="card-panel">
-        <h4><i class="fas fa-file-signature"></i> Loan Applications</h4>
-        <div id="loanAppList">
-          <div class="loan-item" data-ref="LN204"><span class="ref">LN204</span> <span>Jane Mwangi</span> <span class="growth-badge" style="background:#f0e6d9;">pending</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
-          <div class="loan-item" data-ref="LN198"><span class="ref">LN198</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
-          <div class="loan-item" data-ref="LN19B"><span class="ref">LN19B</span> <span>Peter Otieno</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button></div>
-        </div>
-        <div class="manual-row" style="margin-top:10px; background:transparent; padding:0;">
-          <input type="text" id="newLoanRef" placeholder="Ref (e.g. LN210)" style="flex:1;">
-          <input type="text" id="newLoanName" placeholder="Member name" style="flex:2;">
-          <button onclick="addLoan()"><i class="fas fa-plus"></i> Add</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Member Growth + Recent -->
-    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.8rem; margin-bottom: 2rem;">
-      <div class="card-panel" style="margin-bottom:0;">
-        <h4><i class="fas fa-chart-pie"></i> Member Growth</h4>
-        <div class="member-item"><span>Mar</span> <span class="fw-500">1,184</span> <span class="growth-badge">+2%</span></div>
-        <div class="member-item"><span>May</span> <span class="fw-500">1,210</span> <span class="growth-badge">+1.8%</span></div>
-        <div class="member-item"><span>May</span> <span class="fw-500">1,248</span> <span class="growth-badge" style="background:#c2e0d4;">+3.1%</span></div>
-      </div>
-      <div class="table-wrap" style="margin-bottom:0;">
-        <h4><i class="fas fa-list-ul"></i> Recent Members Activity</h4>
+    <!-- TAB 1: MEMBERS -->
+    <div id="tab1" class="tab-content active">
+      <div class="data-table-wrap">
+        <h4><i class="fas fa-users"></i> Member Directory <span class="badge-count" id="memberCountBadge">3</span></h4>
         <table>
-          <thead><tr><th>Date</th><th>Member</th><th>Type</th><th>Amount</th></tr></thead>
-          <tbody id="activityTableBody">
-            <tr><td>12 Mar</td><td>Mary Achieng</td><td><span class="badge-deposit">Deposit</span></td><td>KES 5,000</td></tr>
-            <tr><td>12 Mar</td><td>John Kamau</td><td><span class="badge-repayment">Loan Repayment</span></td><td>KES 3,000</td></tr>
-            <tr><td>11 Mar</td><td>Alice Njoroge</td><td><span class="badge-withdrawal">Withdrawal</span></td><td>KES 2,500</td></tr>
+          <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Join Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="memberTableBody">
+            <tr data-id="1045"><td>1045</td><td>John Kamau</td><td>john.k@sacco.com</td><td>+254 712 345 678</td><td>2024-01-15</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'member')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-id="1052"><td>1052</td><td>Mary Achieng</td><td>mary.a@sacco.com</td><td>+254 723 456 789</td><td>2024-02-20</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'member')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-id="1053"><td>1053</td><td>Alice Njoroge</td><td>alice.n@sacco.com</td><td>+254 734 567 890</td><td>2024-03-10</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'member')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
           </tbody>
         </table>
+        <div class="manual-row">
+          <input type="text" id="memName" placeholder="Full Name">
+          <input type="text" id="memEmail" placeholder="Email">
+          <input type="text" id="memPhone" placeholder="Phone">
+          <input type="text" id="memId" placeholder="ID (e.g. 1060)" style="flex:0.8;">
+          <button onclick="addMemberRow()"><i class="fas fa-plus"></i> Add Member</button>
+        </div>
       </div>
     </div>
 
-    <!-- Reports -->
-    <div class="reports-footer">
-      <div class="report-buttons">
-        <button onclick="triggerToast('📊 Member report')"><i class="fas fa-address-card"></i> Member Report</button>
-        <button onclick="triggerToast('📊 Loan report')"><i class="fas fa-file-invoice-dollar"></i> Loan Report</button>
-        <button onclick="triggerToast('📊 Savings report')"><i class="fas fa-piggy-bank"></i> Savings Report</button>
-        <button onclick="triggerToast('📊 P&L report')"><i class="fas fa-chart-bar"></i> Profit & Loss</button>
+    <!-- TAB 2: LOANS -->
+    <div id="tab2" class="tab-content">
+      <div class="data-table-wrap">
+        <h4><i class="fas fa-hand-holding-usd"></i> Loan Portfolio <span class="badge-count" id="loanCountBadge">5</span></h4>
+        <table>
+          <thead><tr><th>Loan ID</th><th>Member</th><th>Amount</th><th>Interest</th><th>Term</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="loanTableBody">
+            <tr data-loan="LN204"><td>LN204</td><td>Jane Mwangi</td><td>KES 25,000</td><td>8.5%</td><td>12 mo</td><td><span class="badge-pending">Pending</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-loan="LN198"><td>LN198</td><td>Peter Otieno</td><td>KES 45,000</td><td>7.2%</td><td>18 mo</td><td><span class="badge-review">Review</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-loan="LN19B"><td>LN19B</td><td>Peter Otieno</td><td>KES 32,000</td><td>7.5%</td><td>12 mo</td><td><span class="badge-review">Review</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-loan="LN212"><td>LN212</td><td>Mary Achieng</td><td>KES 60,000</td><td>6.8%</td><td>24 mo</td><td><span class="badge-approved">Approved</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-loan="LN187"><td>LN187</td><td>John Kamau</td><td>KES 15,000</td><td>9.0%</td><td>6 mo</td><td><span class="badge-approved">Approved</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="manual-row">
+          <input type="text" id="loanId" placeholder="Loan ID (e.g. LN220)">
+          <input type="text" id="loanMember" placeholder="Member Name">
+          <input type="text" id="loanAmount" placeholder="Amount (KES)">
+          <select id="loanStatus"><option value="Pending">Pending</option><option value="Review">Review</option><option value="Approved">Approved</option></select>
+          <button onclick="addLoanRow()"><i class="fas fa-plus"></i> Add Loan</button>
+        </div>
       </div>
-      <button class="export-btn" onclick="triggerToast('📤 Exported')"><i class="fas fa-file-export"></i> Export</button>
     </div>
+
+    <!-- TAB 3: SAVINGS -->
+    <div id="tab3" class="tab-content">
+      <div class="data-table-wrap">
+        <h4><i class="fas fa-piggy-bank"></i> Savings Accounts <span class="badge-count" id="savingsCountBadge">4</span></h4>
+        <table>
+          <thead><tr><th>Account #</th><th>Member</th><th>Balance</th><th>Deposits (YTD)</th><th>Interest Earned</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="savingsTableBody">
+            <tr data-account="SAV1001"><td>SAV1001</td><td>John Kamau</td><td>KES 45,200</td><td>KES 12,500</td><td>KES 1,230</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'savings')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-account="SAV1002"><td>SAV1002</td><td>Mary Achieng</td><td>KES 78,900</td><td>KES 22,000</td><td>KES 2,450</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'savings')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-account="SAV1003"><td>SAV1003</td><td>Alice Njoroge</td><td>KES 34,500</td><td>KES 8,700</td><td>KES 890</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'savings')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-account="SAV1004"><td>SAV1004</td><td>Peter Otieno</td><td>KES 62,300</td><td>KES 18,200</td><td>KES 1,850</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'savings')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="manual-row">
+          <input type="text" id="savAcc" placeholder="Account # (e.g. SAV1005)">
+          <input type="text" id="savMember" placeholder="Member Name">
+          <input type="text" id="savBalance" placeholder="Balance (KES)">
+          <input type="text" id="savDeposits" placeholder="Deposits YTD">
+          <button onclick="addSavingsRow()"><i class="fas fa-plus"></i> Add Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: TRANSACTIONS -->
+    <div id="tab4" class="tab-content">
+      <div class="data-table-wrap">
+        <h4><i class="fas fa-exchange-alt"></i> Transaction Log <span class="badge-count" id="txnCountBadge">6</span></h4>
+        <table>
+          <thead><tr><th>Date</th><th>Member</th><th>Type</th><th>Amount</th><th>Reference</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="txnTableBody">
+            <tr data-txn="TXN001"><td>2024-03-12</td><td>Mary Achieng</td><td><span class="badge-deposit">Deposit</span></td><td>KES 5,000</td><td>DEP-2024-032</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-txn="TXN002"><td>2024-03-12</td><td>John Kamau</td><td><span class="badge-repayment">Repayment</span></td><td>KES 3,000</td><td>REP-2024-045</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-txn="TXN003"><td>2024-03-11</td><td>Alice Njoroge</td><td><span class="badge-withdrawal">Withdrawal</span></td><td>KES 2,500</td><td>WTH-2024-018</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-txn="TXN004"><td>2024-03-10</td><td>Peter Otieno</td><td><span class="badge-deposit">Deposit</span></td><td>KES 8,000</td><td>DEP-2024-045</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-txn="TXN005"><td>2024-03-09</td><td>Jane Mwangi</td><td><span class="badge-repayment">Repayment</span></td><td>KES 4,200</td><td>REP-2024-051</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+            <tr data-txn="TXN006"><td>2024-03-08</td><td>John Kamau</td><td><span class="badge-deposit">Deposit</span></td><td>KES 10,000</td><td>DEP-2024-052</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="manual-row">
+          <input type="date" id="txnDate" value="2024-03-15">
+          <input type="text" id="txnMember" placeholder="Member Name">
+          <select id="txnType"><option value="Deposit">Deposit</option><option value="Withdrawal">Withdrawal</option><option value="Repayment">Repayment</option></select>
+          <input type="text" id="txnAmount" placeholder="Amount (KES)">
+          <button onclick="addTxnRow()"><i class="fas fa-plus"></i> Add Transaction</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: ANALYTICS -->
+    <div id="tab5" class="tab-content">
+      <div class="kpi-grid" style="margin-bottom:1.5rem;">
+        <div class="kpi-card"><div class="label">Total Portfolio</div><div class="value">KES 48.2M</div><div class="sub"><i class="fas fa-arrow-up" style="color:#1a7a5a;"></i> +5.8%</div></div>
+        <div class="kpi-card"><div class="label">Avg. Loan Size</div><div class="value">KES 32,500</div><div class="sub"><i class="fas fa-chart-line"></i> +2.1%</div></div>
+        <div class="kpi-card"><div class="label">Default Rate</div><div class="value">2.3%</div><div class="sub"><i class="fas fa-arrow-down" style="color:#b34a3a;"></i> -0.4%</div></div>
+        <div class="kpi-card"><div class="label">Member Growth</div><div class="value">+8.2%</div><div class="sub"><i class="fas fa-users"></i> YTD</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+        <div class="data-table-wrap" style="margin-bottom:0;">
+          <h4><i class="fas fa-chart-bar"></i> Monthly Performance</h4>
+          <table>
+            <thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead>
+            <tbody>
+              <tr><td>Jan</td><td>KES 1.2M</td><td>KES 0.8M</td><td style="color:#1a6e52;">KES 400K</td></tr>
+              <tr><td>Feb</td><td>KES 1.4M</td><td>KES 0.9M</td><td style="color:#1a6e52;">KES 500K</td></tr>
+              <tr><td>Mar</td><td>KES 1.8M</td><td>KES 1.0M</td><td style="color:#1a6e52;">KES 800K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-table-wrap" style="margin-bottom:0;">
+          <h4><i class="fas fa-tag"></i> Top Performers</h4>
+          <table>
+            <thead><tr><th>Member</th><th>Total Savings</th><th>Loans</th></tr></thead>
+            <tbody>
+              <tr><td>Mary Achieng</td><td>KES 78.9K</td><td>2</td></tr>
+              <tr><td>John Kamau</td><td>KES 45.2K</td><td>1</td></tr>
+              <tr><td>Peter Otieno</td><td>KES 62.3K</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div style="margin-top:1.8rem; font-size:0.7rem; text-align:right; color:#7b97ae; border-top:1px solid #e3ebf3; padding-top:1rem;">
-      <i class="fas fa-shield-alt"></i> SACCO Pro · Role-based · v3.1
+      <i class="fas fa-shield-alt"></i> SACCO Ultra Pro · v4.0 · Enterprise
     </div>
   </div>
 
@@ -689,15 +657,13 @@
   <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMessage">Done</span></div>
 
   <script>
-    // --- PRO AUTH SYSTEM with Role-based access ---
+    // --- PRO AUTH ---
     const USERS = {
       'admin@sacco.com': { password: 'password123', role: 'admin', label: 'ADMIN' },
       'manager@sacco.com': { password: 'manager123', role: 'manager', label: 'MANAGER' },
       'user@sacco.com': { password: 'user123', role: 'user', label: 'USER' }
     };
-
     let currentUser = null;
-
     const authOverlay = document.getElementById('authOverlay');
     const mainApp = document.getElementById('mainApp');
     const authEmail = document.getElementById('authEmail');
@@ -710,7 +676,6 @@
       const email = authEmail.value.trim();
       const pass = authPassword.value.trim();
       const user = USERS[email];
-
       if (user && user.password === pass) {
         currentUser = { email, role: user.role, label: user.label };
         authError.textContent = '';
@@ -720,8 +685,7 @@
         triggerToast(`✅ Welcome ${user.label}! · Role: ${user.role}`);
         sessionStorage.setItem('saccoUser', JSON.stringify(currentUser));
       } else {
-        authError.textContent = '❌ Invalid credentials. Please try again.';
-        // shake effect
+        authError.textContent = '❌ Invalid credentials.';
         document.querySelector('.auth-card').style.animation = 'shake 0.3s ease';
         setTimeout(() => document.querySelector('.auth-card').style.animation = '', 300);
       }
@@ -729,13 +693,7 @@
 
     // Add shake keyframe
     const styleSheet = document.createElement('style');
-    styleSheet.textContent = `
-      @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        25% { transform: translateX(-6px); }
-        75% { transform: translateX(6px); }
-      }
-    `;
+    styleSheet.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }`;
     document.head.appendChild(styleSheet);
 
     function logout() {
@@ -744,7 +702,7 @@
       mainApp.style.display = 'none';
       authOverlay.classList.remove('hidden');
       authError.textContent = '';
-      triggerToast('👋 Logged out securely');
+      triggerToast('👋 Logged out');
     }
 
     authLoginBtn.addEventListener('click', login);
@@ -752,12 +710,11 @@
       if (e.key === 'Enter' && !authOverlay.classList.contains('hidden')) login();
     });
 
-    // auto-login if session exists
     const savedUser = sessionStorage.getItem('saccoUser');
     if (savedUser) {
       try {
         const parsed = JSON.parse(savedUser);
-        if (USERS[parsed.email] && USERS[parsed.email].password === USERS[parsed.email].password) {
+        if (USERS[parsed.email]) {
           currentUser = parsed;
           authOverlay.classList.add('hidden');
           mainApp.style.display = 'block';
@@ -776,91 +733,149 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // --- MANUAL ADD / DELETE ---
-    function addMember() {
-      const nameInput = document.getElementById('newMemberName');
-      const idInput = document.getElementById('newMemberId');
-      const name = nameInput.value.trim();
-      const id = idInput.value.trim();
-      if (!name || !id) { triggerToast('⚠️ Please enter both name and ID'); return; }
-      const list = document.getElementById('memberList');
-      const div = document.createElement('div');
-      div.className = 'member-item';
-      div.dataset.id = id;
-      div.innerHTML = `<span class="id">ID ${id}</span> <span>${name}</span> <button class="delete-btn" onclick="deleteMember(this)"><i class="fas fa-trash-alt"></i></button>`;
-      list.appendChild(div);
-      updateMemberCount();
-      nameInput.value = ''; idInput.value = '';
+    // --- TAB SYSTEM ---
+    document.querySelectorAll('.tab-nav button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-nav button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+        document.getElementById(this.dataset.tab).classList.add('active');
+        triggerToast(`📋 ${this.textContent.trim()} tab loaded`);
+      });
+    });
+
+    // --- GENERIC DELETE ROW ---
+    function deleteRow(btn, type) {
+      const row = btn.closest('tr');
+      const name = row.cells[1]?.textContent || 'item';
+      row.remove();
+      updateBadgeCounts();
+      triggerToast(`🗑️ ${type} · ${name} removed`);
+    }
+
+    // --- EDIT ROW (inline) ---
+    function editRow(btn) {
+      const row = btn.closest('tr');
+      const cells = row.querySelectorAll('td');
+      let msg = '✏️ Editing: ';
+      for (let i = 0; i < Math.min(3, cells.length-1); i++) {
+        msg += cells[i]?.textContent?.trim() + ' ';
+      }
+      triggerToast(msg);
+    }
+
+    // --- ADD MEMBER ---
+    function addMemberRow() {
+      const name = document.getElementById('memName').value.trim();
+      const email = document.getElementById('memEmail').value.trim();
+      const phone = document.getElementById('memPhone').value.trim();
+      const id = document.getElementById('memId').value.trim();
+      if (!name || !email || !phone || !id) { triggerToast('⚠️ Fill all fields'); return; }
+      const tbody = document.getElementById('memberTableBody');
+      const tr = document.createElement('tr');
+      tr.dataset.id = id;
+      tr.innerHTML = `<td>${id}</td><td>${name}</td><td>${email}</td><td>${phone}</td><td>${new Date().toISOString().slice(0,10)}</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'member')"><i class="fas fa-trash-alt"></i></button></div></td>`;
+      tbody.appendChild(tr);
+      document.getElementById('memName').value = '';
+      document.getElementById('memEmail').value = '';
+      document.getElementById('memPhone').value = '';
+      document.getElementById('memId').value = '';
+      updateBadgeCounts();
       triggerToast(`✅ Member ${name} (ID ${id}) added`);
     }
 
-    function deleteMember(btn) {
-      const item = btn.closest('.member-item');
-      const name = item.querySelector('span:last-child')?.textContent || 'member';
-      item.remove();
-      updateMemberCount();
-      triggerToast(`🗑️ ${name} removed`);
+    // --- ADD LOAN ---
+    function addLoanRow() {
+      const id = document.getElementById('loanId').value.trim();
+      const member = document.getElementById('loanMember').value.trim();
+      const amount = document.getElementById('loanAmount').value.trim();
+      const status = document.getElementById('loanStatus').value;
+      if (!id || !member || !amount) { triggerToast('⚠️ Fill all fields'); return; }
+      const tbody = document.getElementById('loanTableBody');
+      const tr = document.createElement('tr');
+      tr.dataset.loan = id;
+      const statusMap = { 'Pending': 'badge-pending', 'Review': 'badge-review', 'Approved': 'badge-approved' };
+      tr.innerHTML = `<td>${id}</td><td>${member}</td><td>KES ${Number(amount).toLocaleString()}</td><td>7.5%</td><td>12 mo</td><td><span class="${statusMap[status] || 'badge-review'}">${status}</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'loan')"><i class="fas fa-trash-alt"></i></button></div></td>`;
+      tbody.appendChild(tr);
+      document.getElementById('loanId').value = '';
+      document.getElementById('loanMember').value = '';
+      document.getElementById('loanAmount').value = '';
+      updateBadgeCounts();
+      triggerToast(`✅ Loan ${id} added for ${member}`);
     }
 
-    function updateMemberCount() {
-      const count = document.querySelectorAll('#memberList .member-item').length;
-      document.getElementById('memberCountBadge').textContent = count;
-      document.getElementById('kpiMembers').textContent = (1248 + count - 3);
+    // --- ADD SAVINGS ---
+    function addSavingsRow() {
+      const acc = document.getElementById('savAcc').value.trim();
+      const member = document.getElementById('savMember').value.trim();
+      const balance = document.getElementById('savBalance').value.trim();
+      const deposits = document.getElementById('savDeposits').value.trim();
+      if (!acc || !member || !balance) { triggerToast('⚠️ Fill required fields'); return; }
+      const tbody = document.getElementById('savingsTableBody');
+      const tr = document.createElement('tr');
+      tr.dataset.account = acc;
+      tr.innerHTML = `<td>${acc}</td><td>${member}</td><td>KES ${Number(balance).toLocaleString()}</td><td>KES ${Number(deposits || 0).toLocaleString()}</td><td>KES ${Math.round(Number(balance)*0.025).toLocaleString()}</td><td><span class="badge-approved">Active</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'savings')"><i class="fas fa-trash-alt"></i></button></div></td>`;
+      tbody.appendChild(tr);
+      document.getElementById('savAcc').value = '';
+      document.getElementById('savMember').value = '';
+      document.getElementById('savBalance').value = '';
+      document.getElementById('savDeposits').value = '';
+      updateBadgeCounts();
+      triggerToast(`✅ Savings account ${acc} added for ${member}`);
     }
 
-    function addLoan() {
-      const refInput = document.getElementById('newLoanRef');
-      const nameInput = document.getElementById('newLoanName');
-      const ref = refInput.value.trim();
-      const name = nameInput.value.trim();
-      if (!ref || !name) { triggerToast('⚠️ Enter reference and name'); return; }
-      const list = document.getElementById('loanAppList');
-      const div = document.createElement('div');
-      div.className = 'loan-item';
-      div.dataset.ref = ref;
-      div.innerHTML = `<span class="ref">${ref}</span> <span>${name}</span> <span class="growth-badge" style="background:#d9ecf0;">review</span> <button class="delete-btn" onclick="deleteLoan(this)"><i class="fas fa-trash-alt"></i></button>`;
-      list.appendChild(div);
-      refInput.value = ''; nameInput.value = '';
-      triggerToast(`✅ Loan ${ref} added for ${name}`);
+    // --- ADD TRANSACTION ---
+    function addTxnRow() {
+      const date = document.getElementById('txnDate').value;
+      const member = document.getElementById('txnMember').value.trim();
+      const type = document.getElementById('txnType').value;
+      const amount = document.getElementById('txnAmount').value.trim();
+      if (!date || !member || !amount) { triggerToast('⚠️ Fill all fields'); return; }
+      const tbody = document.getElementById('txnTableBody');
+      const tr = document.createElement('tr');
+      const typeMap = { 'Deposit': 'badge-deposit', 'Withdrawal': 'badge-withdrawal', 'Repayment': 'badge-repayment' };
+      const ref = `${type.slice(0,3).toUpperCase()}-${Date.now().toString().slice(-6)}`;
+      tr.innerHTML = `<td>${date}</td><td>${member}</td><td><span class="${typeMap[type]}">${type}</span></td><td>KES ${Number(amount).toLocaleString()}</td><td>${ref}</td><td><span class="badge-approved">Completed</span></td><td><div class="actions"><button class="edit-btn" onclick="editRow(this)"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteRow(this, 'txn')"><i class="fas fa-trash-alt"></i></button></div></td>`;
+      tbody.appendChild(tr);
+      document.getElementById('txnMember').value = '';
+      document.getElementById('txnAmount').value = '';
+      updateBadgeCounts();
+      triggerToast(`✅ ${type} of KES ${amount} added for ${member}`);
     }
 
-    function deleteLoan(btn) {
-      const item = btn.closest('.loan-item');
-      const ref = item.querySelector('.ref')?.textContent || 'loan';
-      item.remove();
-      triggerToast(`🗑️ Loan ${ref} removed`);
+    // --- UPDATE BADGE COUNTS ---
+    function updateBadgeCounts() {
+      const memberCount = document.querySelectorAll('#memberTableBody tr').length;
+      document.getElementById('memberCountBadge').textContent = memberCount;
+      document.getElementById('kpiMembers').textContent = (1248 + memberCount - 3);
+
+      const loanCount = document.querySelectorAll('#loanTableBody tr').length;
+      document.getElementById('loanCountBadge').textContent = loanCount;
+
+      const savingsCount = document.querySelectorAll('#savingsTableBody tr').length;
+      document.getElementById('savingsCountBadge').textContent = savingsCount;
+
+      const txnCount = document.querySelectorAll('#txnTableBody tr').length;
+      document.getElementById('txnCountBadge').textContent = txnCount;
     }
 
-    // --- Interactive clicks ---
+    // initial badge update
+    window.addEventListener('load', function() {
+      updateBadgeCounts();
+      if (!sessionStorage.getItem('saccoUser')) {
+        setTimeout(() => triggerToast('🔐 Secure sign-in required'), 400);
+      } else {
+        setTimeout(() => triggerToast('🚀 Ultra Pro dashboard ready'), 400);
+      }
+    });
+
+    // click on KPI cards
     document.querySelectorAll('.kpi-card').forEach(card => {
       card.addEventListener('click', function() {
         const label = this.querySelector('.label')?.innerText?.trim() || 'KPI';
         const value = this.querySelector('.value')?.innerText?.trim() || '';
         triggerToast(`📈 ${label}: ${value}`);
       });
-    });
-
-    document.querySelectorAll('.bar-item').forEach(item => {
-      item.addEventListener('click', function() {
-        const label = this.querySelector('.bar-label')?.innerText || 'bar';
-        triggerToast(`📊 ${label} detail`);
-      });
-    });
-
-    document.querySelectorAll('table tbody tr').forEach(row => {
-      row.addEventListener('click', function() {
-        const member = this.querySelector('td:nth-child(2)')?.innerText || 'member';
-        triggerToast(`👤 ${member} · transaction detail`);
-      });
-    });
-
-    // welcome toast
-    window.addEventListener('load', function() {
-      if (!sessionStorage.getItem('saccoUser')) {
-        setTimeout(() => triggerToast('🔐 Secure sign-in required'), 400);
-      } else {
-        setTimeout(() => triggerToast('🚀 Enterprise dashboard ready'), 400);
-      }
     });
   </script>
 </body>
